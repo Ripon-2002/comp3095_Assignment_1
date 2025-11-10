@@ -1,0 +1,2 @@
+CREATE DATABASE wellnessdb;
+CREATE DATABASE eventdb;

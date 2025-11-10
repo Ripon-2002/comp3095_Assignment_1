@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "GBC Student Wellness Hub (Local)",
+    "_postman_id": "b1c7b2e0-9f2d-4b1a-9c9e-20251109060936",
+    "description": "Postman requests for wellness-resource, goal-tracking, and event services running via docker-compose.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Wellness Resource Service (8081)",
+      "item": [
+        {
+          "name": "Create Resource",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/resources",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "resources"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mindful Breathing\",\n  \"description\": \"Short practice\",\n  \"category\": \"mindfulness\",\n  \"url\": \"https://example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Resources",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/resources"
+          }
+        },
+        {
+          "name": "Filter Resources by Category",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/resources?category=mindfulness"
+          }
+        },
+        {
+          "name": "Update Resource (id=1)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8081/resources/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mindful Breathing (updated)\",\n  \"description\": \"Short practice update\",\n  \"category\": \"mindfulness\",\n  \"url\": \"https://example.com/guide\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Resource (id=1)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8081/resources/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Goal Tracking Service (8082)",
+      "item": [
+        {
+          "name": "Create Goal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8082/goals",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Meditate daily\",\n  \"description\": \"2 mins\",\n  \"targetDate\": \"2025-12-31\",\n  \"status\": \"in-progress\",\n  \"category\": \"mindfulness\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Goals (status=in-progress)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/goals?status=in-progress"
+          }
+        },
+        {
+          "name": "Complete Goal (id=REPLACE_ID)",
+          "request": {
+            "method": "PATCH",
+            "url": "http://localhost:8082/goals/REPLACE_ID/complete"
+          }
+        },
+        {
+          "name": "Suggested Resources for Category",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/goals/suggest/mindfulness"
+          }
+        },
+        {
+          "name": "Delete Goal (id=REPLACE_ID)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8082/goals/REPLACE_ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Event Service (8083)",
+      "item": [
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8083/events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Yoga Workshop\",\n  \"description\": \"60 min\",\n  \"date\": \"2025-10-01\",\n  \"location\": \"St. James\",\n  \"capacity\": 2,\n  \"category\": \"mindfulness\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Events by Date",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/events?date=2025-10-01"
+          }
+        },
+        {
+          "name": "Register Student (id=1)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8083/events/1/register?email=student1@gbc.ca"
+          }
+        },
+        {
+          "name": "Register Student (id=1) - 2nd",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8083/events/1/register?email=student2@gbc.ca"
+          }
+        },
+        {
+          "name": "Register Student (id=1) - Over Capacity",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8083/events/1/register?email=student3@gbc.ca"
+          }
+        },
+        {
+          "name": "Resources for Event (id=1)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/events/1/resources"
+          }
+        },
+        {
+          "name": "Delete Event (id=1)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8083/events/1"
+          }
+        }
+      ]
+    }
+  ]
+}

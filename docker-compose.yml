@@ -1,0 +1,67 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/postgres-init:/docker-entrypoint-initdb.d
+    networks: [hubnet]
+
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes:
+      - mongodata:/data/db
+      - ./scripts/mongo-init:/docker-entrypoint-initdb.d:ro
+    networks: [hubnet]
+
+  redis:
+    image: redis:7
+    container_name: gbc-wellness-hub-redis-1
+    restart: unless-stopped
+    ports: ["6379:6379"]
+    networks: [hubnet]
+
+  wellness-resource-service:
+    build: ./wellness-resource-service
+    container_name: wellness-resource-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    ports: ["8081:8081"]
+    depends_on: [postgres, redis]
+    networks: [hubnet]
+
+  goal-tracking-service:
+    build: ./goal-tracking-service
+    container_name: goal-tracking-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    ports: ["8082:8082"]
+    depends_on: [mongo, wellness-resource-service]
+    networks: [hubnet]
+
+  event-service:
+    build: ./event-service
+    container_name: event-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    ports: ["8083:8083"]
+    depends_on: [postgres, wellness-resource-service]
+    networks: [hubnet]
+
+volumes:
+  pgdata: {}
+  mongodata: {}
+
+networks:
+  hubnet:
+    driver: bridge
